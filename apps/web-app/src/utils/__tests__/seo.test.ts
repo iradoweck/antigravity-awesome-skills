@@ -1,16 +1,22 @@
 import { describe, it, expect } from 'vitest';
 import type { Skill } from '../../types';
 import {
+  DEFAULT_TOP_SKILL_COUNT,
   DEFAULT_SOCIAL_IMAGE,
   buildHomeMeta,
+  buildPluginsMeta,
+  buildLandingMeta,
   buildSkillFallbackMeta,
   buildSkillMeta,
+  buildTopicLandingMeta,
   getCanonicalUrl,
   isTopSkill,
   selectTopSkills,
   setPageMeta,
   toCanonicalPath,
+  toIndexableRoutePath,
 } from '../seo';
+import { seoLandingPages } from '../../data/seoLandingPages';
 
 function createSkill(overrides: Record<string, unknown> = {}) {
   return {
@@ -25,13 +31,48 @@ function createSkill(overrides: Record<string, unknown> = {}) {
 }
 
 describe('SEO helpers', () => {
-  it('builds homepage metadata with the canonical catalog message', () => {
+  it.each(['https://example.com', 'https://example.com/catalog'])('keeps nested route site identity and search at %s', (base) => {
+    const routes = [
+      ['/core/', buildHomeMeta(2981)],
+      ['/plugins/', buildPluginsMeta(5)],
+      [`/topics/${seoLandingPages[0].slug}/`, buildTopicLandingMeta(seoLandingPages[0])],
+      ['/skill/skill-alpha/', buildSkillMeta(createSkill())],
+    ] as const;
+    for (const [route, meta] of routes) {
+      if (typeof meta.jsonLd !== 'function') throw new Error('Missing structured data');
+      const entries = meta.jsonLd(`${base}${route}`) as Record<string, any>[];
+      const site = entries.find((entry) => entry['@type'] === 'WebSite');
+      expect(site?.url).toBe(`${base}/`);
+      expect(site?.potentialAction.target).toBe(`${base}/core/?q={search_term_string}`);
+    }
+  });
+
+  it('keeps hydrated priority metadata aligned with the curated sitemap scope', () => {
+    expect(DEFAULT_TOP_SKILL_COUNT).toBe(180);
+  });
+
+  it('builds homepage metadata with the canonical AAS Core preview message', () => {
     const meta = buildHomeMeta(10);
 
-    expect(meta.title).toContain('10 installable AI skills');
-    expect(meta.description).toContain('10 installable agentic skills');
-    expect(meta.canonicalPath).toBe('/');
+    expect(meta.title).toContain('Skill Catalog');
+    expect(meta.title).toContain('10+ reusable skills');
+    expect(meta.description).toContain('inspect requirements and sources');
+    expect(meta.description).toContain('10+ reusable agent skills');
+    expect(meta.canonicalPath).toBe('/core');
     expect(meta.ogTitle).toBe(meta.title);
+    expect(meta.ogImage).toBe(DEFAULT_SOCIAL_IMAGE);
+    expect(typeof meta.jsonLd).toBe('function');
+  });
+
+  it('builds intro landing metadata for the site root', () => {
+    const meta = buildLandingMeta(2445);
+
+    expect(meta.title).toContain('AAS Core');
+    expect(meta.description).toContain('2,445+ reusable skills');
+    expect(meta.description).toContain('AAS Core');
+    expect(meta.description).toContain('previews a plan');
+    expect(meta.description.length).toBeLessThanOrEqual(160);
+    expect(meta.canonicalPath).toBe('/');
     expect(meta.ogImage).toBe(DEFAULT_SOCIAL_IMAGE);
     expect(typeof meta.jsonLd).toBe('function');
   });
@@ -73,9 +114,23 @@ describe('SEO helpers', () => {
     const meta = buildSkillMeta(skill, true, '/skill/react-patterns');
 
     expect(meta.title).toContain('react-patterns');
-    expect(meta.description).toContain('Added 2026-03-01.');
+    expect(meta.description).toBe('Learn practical React patterns.');
+    expect(meta.ogDescription).toBe(meta.description);
     expect(meta.canonicalPath).toBe('/skill/react-patterns');
     expect(meta.ogTitle).toContain('@react-patterns');
+    expect(meta.ogImage).toBe(DEFAULT_SOCIAL_IMAGE);
+    expect(typeof meta.jsonLd).toBe('function');
+  });
+
+  it('builds topic landing metadata for high-intent search pages', () => {
+    const topic = seoLandingPages.find((page) => page.slug === 'github-ai-skills-repository');
+    expect(topic).toBeDefined();
+
+    const meta = buildTopicLandingMeta(topic!);
+
+    expect(meta.title).toContain('GitHub AI Skills Repository');
+    expect(meta.description).toContain('GitHub source for AAS Core preview');
+    expect(meta.canonicalPath).toBe('/topics/github-ai-skills-repository');
     expect(meta.ogImage).toBe(DEFAULT_SOCIAL_IMAGE);
     expect(typeof meta.jsonLd).toBe('function');
   });
@@ -104,7 +159,7 @@ describe('SEO helpers', () => {
     const meta = buildSkillMeta(partialSkill, false, '/skill/partial');
 
     expect(meta.title).toContain('Unnamed skill');
-    expect(meta.description).toContain('Installable AI skill');
+    expect(meta.description).toBe('Explore partial: reusable instructions for AI coding agents.');
     expect(meta.ogTitle).toContain('Unnamed skill');
   });
 
@@ -118,10 +173,11 @@ describe('SEO helpers', () => {
     expect(toCanonicalPath('/')).toBe('/');
     expect(toCanonicalPath('skill/react/')).toBe('/skill/react');
     expect(toCanonicalPath('/skill//react/')).toBe('/skill/react');
+    expect(toIndexableRoutePath('/skill/react')).toBe('/skill/react/');
   });
 
   it('builds canonical urls with optional overrides', () => {
-    expect(getCanonicalUrl('/skill/react', 'https://example.com/site')).toBe('https://example.com/site/skill/react');
+    expect(getCanonicalUrl('/skill/react', 'https://example.com/site')).toBe('https://example.com/site/skill/react/');
   });
 
   it('setPageMeta updates the same meta tags on repeated invocations', () => {
@@ -147,7 +203,19 @@ describe('SEO helpers', () => {
     expect(document.querySelectorAll('meta[name="twitter:image:alt"]')).toHaveLength(1);
     expect(document.querySelectorAll('script[data-seo-jsonld="true"]')).toHaveLength(4);
     expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
-    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toContain('/skill/react-patterns');
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toContain('/skill/react-patterns/');
+  });
+
+  it('honors a noindex route directive', () => {
+    document.head.innerHTML = '';
+    setPageMeta({
+      title: 'Not found',
+      description: 'Missing page',
+      canonicalPath: '/missing',
+      robots: 'noindex, follow',
+    });
+
+    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
   });
 
 });

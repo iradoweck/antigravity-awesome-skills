@@ -43,8 +43,8 @@ class SyncContributorsTests(unittest.TestCase):
     def test_update_repo_contributors_section_renders_latest_contributors(self):
         content = """## Repo Contributors
 
-<a href="https://github.com/sickn33/antigravity-awesome-skills/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=sickn33/antigravity-awesome-skills" alt="Repository contributors" />
+<a href="https://github.com/sickn33/agentic-awesome-skills/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=sickn33/agentic-awesome-skills" alt="Repository contributors" />
 </a>
 
 Made with [contrib.rocks](https://contrib.rocks).
@@ -62,10 +62,13 @@ We officially thank the following contributors for their help in making this rep
             ["alice", "github-actions[bot]", "Copilot", "new-user"],
         )
 
-        self.assertIn("- [@alice](https://github.com/alice)", updated)
-        self.assertIn("- [@github-actions[bot]](https://github.com/apps/github-actions)", updated)
-        self.assertIn("- [@Copilot](https://github.com/apps/copilot-swe-agent)", updated)
-        self.assertIn("- [@new-user](https://github.com/new-user)", updated)
+        self.assertIn(
+            f"https://contrib.rocks/image?repo=sickn33/agentic-awesome-skills&max={sync_contributors.CONTRIB_ROCKS_MAX}",
+            updated,
+        )
+        self.assertIn("https://github.com/sickn33/agentic-awesome-skills/graphs/contributors", updated)
+        self.assertNotIn("- [@alice]", updated)
+        self.assertNotIn("- [@new-user]", updated)
         self.assertEqual(updated.count("## Repo Contributors"), 1)
         self.assertEqual(updated.count("## License"), 1)
 
@@ -80,11 +83,11 @@ We officially thank the following contributors for their help in making this rep
             ["alice", "github-actions[bot]", "bob", "new-a", "new-z"],
         )
 
-    def test_update_repo_contributors_section_avoids_reordering_existing_entries(self):
+    def test_update_repo_contributors_section_removes_manual_list(self):
         content = """## Repo Contributors
 
-<a href="https://github.com/sickn33/antigravity-awesome-skills/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=sickn33/antigravity-awesome-skills" alt="Repository contributors" />
+<a href="https://github.com/sickn33/agentic-awesome-skills/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=sickn33/agentic-awesome-skills" alt="Repository contributors" />
 </a>
 
 Made with [contrib.rocks](https://contrib.rocks).
@@ -108,15 +111,7 @@ We officially thank the following contributors for their help in making this rep
             1,
         )[1].split("\n## License", 1)[0]
 
-        self.assertEqual(
-            contributor_block.strip().splitlines(),
-            [
-                "- [@alice](https://github.com/alice)",
-                "- [@github-actions[bot]](https://github.com/apps/github-actions)",
-                "- [@bob](https://github.com/bob)",
-                "- [@new-user](https://github.com/new-user)",
-            ],
-        )
+        self.assertNotIn("- [@", contributor_block)
 
     def test_parse_contributors_response_dedupes_and_sorts_order(self):
         payload = [
@@ -129,6 +124,18 @@ We officially thank the following contributors for their help in making this rep
         contributors = sync_contributors.parse_contributors_response(payload)
 
         self.assertEqual(contributors, ["alice", "bob", "github-actions[bot]"])
+
+    def test_contrib_rocks_max_keeps_headroom_over_stale_cache(self):
+        # contrib.rocks caches each exact URL for up to three days. A low max
+        # pinned the README image to a stale avatar count that omitted the two
+        # most recent contributors, so keep clear headroom above any currently
+        # plausible contributor total.
+        self.assertGreaterEqual(sync_contributors.CONTRIB_ROCKS_MAX, 1000)
+        rendered = sync_contributors.render_repo_contributors_section(
+            "sickn33/agentic-awesome-skills"
+        )
+        self.assertNotIn("max=500", rendered)
+        self.assertIn(f"max={sync_contributors.CONTRIB_ROCKS_MAX}", rendered)
 
 
 if __name__ == "__main__":

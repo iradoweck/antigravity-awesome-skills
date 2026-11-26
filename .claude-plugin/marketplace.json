@@ -1,24 +1,24 @@
 {
-  "name": "antigravity-awesome-skills",
+  "name": "agentic-awesome-skills",
   "owner": {
     "name": "sickn33 and contributors",
-    "url": "https://github.com/sickn33/antigravity-awesome-skills"
+    "url": "https://github.com/sickn33/agentic-awesome-skills"
   },
   "metadata": {
-    "description": "Claude Code marketplace entries for the plugin-safe Antigravity Awesome Skills library and its compatible editorial bundles.",
-    "version": "11.6.0"
+    "description": "Claude Code marketplace entries for the plugin-safe Agentic Awesome Skills library and its compatible editorial bundles.",
+    "version": "21.3.0"
   },
   "plugins": [
     {
-      "name": "antigravity-awesome-skills",
-      "version": "11.6.0",
-      "description": "Expose the plugin-safe Claude Code subset of Antigravity Awesome Skills through a single marketplace entry.",
+      "name": "agentic-awesome-skills",
+      "version": "21.3.0",
+      "description": "Expose the plugin-safe Claude Code subset of Agentic Awesome Skills through a single marketplace entry.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
@@ -27,18 +27,18 @@
         "plugin",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-awesome-skills-claude"
+      "source": "./plugins/agentic-awesome-skills-claude"
     },
     {
-      "name": "antigravity-bundle-essentials",
-      "version": "11.6.0",
+      "name": "agentic-bundle-essentials",
+      "version": "21.3.0",
       "description": "Install the \"Essentials\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
@@ -47,158 +47,18 @@
         "essentials",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-essentials"
+      "source": "./plugins/agentic-bundle-essentials"
     },
     {
-      "name": "antigravity-bundle-security-engineer",
-      "version": "11.6.0",
-      "description": "Install the \"Security Engineer\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "security-engineer",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-security-engineer"
-    },
-    {
-      "name": "antigravity-bundle-security-developer",
-      "version": "11.6.0",
-      "description": "Install the \"Security Developer\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "security-developer",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-security-developer"
-    },
-    {
-      "name": "antigravity-bundle-web-wizard",
-      "version": "11.6.0",
-      "description": "Install the \"Web Wizard\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "web-wizard",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-web-wizard"
-    },
-    {
-      "name": "antigravity-bundle-web-designer",
-      "version": "11.6.0",
-      "description": "Install the \"Web Designer\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "web-designer",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-web-designer"
-    },
-    {
-      "name": "antigravity-bundle-full-stack-developer",
-      "version": "11.6.0",
-      "description": "Install the \"Full-Stack Developer\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "full-stack-developer",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-full-stack-developer"
-    },
-    {
-      "name": "antigravity-bundle-agent-architect",
-      "version": "11.6.0",
-      "description": "Install the \"Agent Architect\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "agent-architect",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-agent-architect"
-    },
-    {
-      "name": "antigravity-bundle-llm-application-developer",
-      "version": "11.6.0",
-      "description": "Install the \"LLM Application Developer\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "llm-application-developer",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-llm-application-developer"
-    },
-    {
-      "name": "antigravity-bundle-indie-game-dev",
-      "version": "11.6.0",
+      "name": "agentic-bundle-indie-game-dev",
+      "version": "21.3.0",
       "description": "Install the \"Indie Game Dev\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
@@ -207,58 +67,18 @@
         "indie-game-dev",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-indie-game-dev"
+      "source": "./plugins/agentic-bundle-indie-game-dev"
     },
     {
-      "name": "antigravity-bundle-python-pro",
-      "version": "11.6.0",
-      "description": "Install the \"Python Pro\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "python-pro",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-python-pro"
-    },
-    {
-      "name": "antigravity-bundle-typescript-javascript",
-      "version": "11.6.0",
-      "description": "Install the \"TypeScript & JavaScript\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "typescript-javascript",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-typescript-javascript"
-    },
-    {
-      "name": "antigravity-bundle-systems-programming",
-      "version": "11.6.0",
+      "name": "agentic-bundle-systems-programming",
+      "version": "21.3.0",
       "description": "Install the \"Systems Programming\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
@@ -267,238 +87,298 @@
         "systems-programming",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-systems-programming"
+      "source": "./plugins/agentic-bundle-systems-programming"
     },
     {
-      "name": "antigravity-bundle-startup-founder",
-      "version": "11.6.0",
-      "description": "Install the \"Startup Founder\" editorial skill bundle for Claude Code.",
+      "name": "agentic-bundle-web-app",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Web App Builder\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
         "skills",
         "bundle",
-        "startup-founder",
+        "web-app",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-startup-founder"
+      "source": "./plugins/agentic-bundle-web-app"
     },
     {
-      "name": "antigravity-bundle-business-analyst",
-      "version": "11.6.0",
-      "description": "Install the \"Business Analyst\" editorial skill bundle for Claude Code.",
+      "name": "agentic-bundle-design-studio",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Product Design Studio\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
         "skills",
         "bundle",
-        "business-analyst",
+        "design-studio",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-business-analyst"
+      "source": "./plugins/agentic-bundle-design-studio"
     },
     {
-      "name": "antigravity-bundle-marketing-growth",
-      "version": "11.6.0",
-      "description": "Install the \"Marketing & Growth\" editorial skill bundle for Claude Code.",
+      "name": "agentic-bundle-aas-security-engineer",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Security Engineer\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
         "skills",
         "bundle",
-        "marketing-growth",
+        "aas-security-engineer",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-marketing-growth"
+      "source": "./plugins/agentic-bundle-aas-security-engineer"
     },
     {
-      "name": "antigravity-bundle-devops-cloud",
-      "version": "11.6.0",
-      "description": "Install the \"DevOps & Cloud\" editorial skill bundle for Claude Code.",
+      "name": "agentic-bundle-aas-secure-app-builder",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Secure App Builder\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
         "skills",
         "bundle",
-        "devops-cloud",
+        "aas-secure-app-builder",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-devops-cloud"
+      "source": "./plugins/agentic-bundle-aas-secure-app-builder"
     },
     {
-      "name": "antigravity-bundle-observability-monitoring",
-      "version": "11.6.0",
-      "description": "Install the \"Observability & Monitoring\" editorial skill bundle for Claude Code.",
+      "name": "agentic-bundle-aas-documents-presentations",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Documents & Presentations\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
         "skills",
         "bundle",
-        "observability-monitoring",
+        "aas-documents-presentations",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-observability-monitoring"
+      "source": "./plugins/agentic-bundle-aas-documents-presentations"
     },
     {
-      "name": "antigravity-bundle-data-analytics",
-      "version": "11.6.0",
-      "description": "Install the \"Data & Analytics\" editorial skill bundle for Claude Code.",
+      "name": "agentic-bundle-aas-data-analytics",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Data Analytics & Business Intelligence\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
         "skills",
         "bundle",
-        "data-analytics",
+        "aas-data-analytics",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-data-analytics"
+      "source": "./plugins/agentic-bundle-aas-data-analytics"
     },
     {
-      "name": "antigravity-bundle-data-engineering",
-      "version": "11.6.0",
-      "description": "Install the \"Data Engineering\" editorial skill bundle for Claude Code.",
+      "name": "agentic-bundle-aas-agent-mcp-builder",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Agent & MCP Builder\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
         "skills",
         "bundle",
-        "data-engineering",
+        "aas-agent-mcp-builder",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-data-engineering"
+      "source": "./plugins/agentic-bundle-aas-agent-mcp-builder"
     },
     {
-      "name": "antigravity-bundle-creative-director",
-      "version": "11.6.0",
-      "description": "Install the \"Creative Director\" editorial skill bundle for Claude Code.",
+      "name": "agentic-bundle-aas-qa-test-automation",
+      "version": "21.3.0",
+      "description": "Install the \"AAS QA & Test Automation\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
         "skills",
         "bundle",
-        "creative-director",
+        "aas-qa-test-automation",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-creative-director"
+      "source": "./plugins/agentic-bundle-aas-qa-test-automation"
     },
     {
-      "name": "antigravity-bundle-qa-testing",
-      "version": "11.6.0",
-      "description": "Install the \"QA & Testing\" editorial skill bundle for Claude Code.",
+      "name": "agentic-bundle-aas-devops-cloud",
+      "version": "21.3.0",
+      "description": "Install the \"AAS DevOps & Cloud\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
         "skills",
         "bundle",
-        "qa-testing",
+        "aas-devops-cloud",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-qa-testing"
+      "source": "./plugins/agentic-bundle-aas-devops-cloud"
     },
     {
-      "name": "antigravity-bundle-mobile-developer",
-      "version": "11.6.0",
-      "description": "Install the \"Mobile Developer\" editorial skill bundle for Claude Code.",
+      "name": "agentic-bundle-aas-marketing-seo-growth",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Marketing, SEO & Growth\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
         "skills",
         "bundle",
-        "mobile-developer",
+        "aas-marketing-seo-growth",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-mobile-developer"
+      "source": "./plugins/agentic-bundle-aas-marketing-seo-growth"
     },
     {
-      "name": "antigravity-bundle-integration-apis",
-      "version": "11.6.0",
-      "description": "Install the \"Integration & APIs\" editorial skill bundle for Claude Code.",
+      "name": "agentic-bundle-aas-automation-builder",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Automation Builder\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
         "skills",
         "bundle",
-        "integration-apis",
+        "aas-automation-builder",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-integration-apis"
+      "source": "./plugins/agentic-bundle-aas-automation-builder"
     },
     {
-      "name": "antigravity-bundle-architecture-design",
-      "version": "11.6.0",
-      "description": "Install the \"Architecture & Design\" editorial skill bundle for Claude Code.",
+      "name": "agentic-bundle-aas-observability-ir",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Observability & Incident Response\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "skills",
+        "bundle",
+        "aas-observability-ir",
+        "marketplace"
+      ],
+      "source": "./plugins/agentic-bundle-aas-observability-ir"
+    },
+    {
+      "name": "agentic-bundle-aas-python-api-builder",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Python Development\" editorial skill bundle for Claude Code.",
+      "author": {
+        "name": "sickn33 and contributors",
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
+      },
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "skills",
+        "bundle",
+        "aas-python-api-builder",
+        "marketplace"
+      ],
+      "source": "./plugins/agentic-bundle-aas-python-api-builder"
+    },
+    {
+      "name": "agentic-bundle-aas-mobile-app-builder",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Mobile App Builder\" editorial skill bundle for Claude Code.",
+      "author": {
+        "name": "sickn33 and contributors",
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
+      },
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "skills",
+        "bundle",
+        "aas-mobile-app-builder",
+        "marketplace"
+      ],
+      "source": "./plugins/agentic-bundle-aas-mobile-app-builder"
+    },
+    {
+      "name": "agentic-bundle-architecture-design",
+      "version": "21.3.0",
+      "description": "Install the \"Architecture & Domain Modeling\" editorial skill bundle for Claude Code.",
+      "author": {
+        "name": "sickn33 and contributors",
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
+      },
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
@@ -507,78 +387,18 @@
         "architecture-design",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-architecture-design"
+      "source": "./plugins/agentic-bundle-architecture-design"
     },
     {
-      "name": "antigravity-bundle-ddd-evented-architecture",
-      "version": "11.6.0",
-      "description": "Install the \"DDD & Evented Architecture\" editorial skill bundle for Claude Code.",
+      "name": "agentic-bundle-commerce-payments",
+      "version": "21.3.0",
+      "description": "Install the \"Payments & Service Integrations\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "ddd-evented-architecture",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-ddd-evented-architecture"
-    },
-    {
-      "name": "antigravity-bundle-automation-builder",
-      "version": "11.6.0",
-      "description": "Install the \"Automation Builder\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "automation-builder",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-automation-builder"
-    },
-    {
-      "name": "antigravity-bundle-revops-crm-automation",
-      "version": "11.6.0",
-      "description": "Install the \"RevOps & CRM Automation\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "revops-crm-automation",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-revops-crm-automation"
-    },
-    {
-      "name": "antigravity-bundle-commerce-payments",
-      "version": "11.6.0",
-      "description": "Install the \"Commerce & Payments\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
@@ -587,18 +407,18 @@
         "commerce-payments",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-commerce-payments"
+      "source": "./plugins/agentic-bundle-commerce-payments"
     },
     {
-      "name": "antigravity-bundle-odoo-erp",
-      "version": "11.6.0",
+      "name": "agentic-bundle-odoo-erp",
+      "version": "21.3.0",
       "description": "Install the \"Odoo ERP\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
@@ -607,78 +427,18 @@
         "odoo-erp",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-odoo-erp"
+      "source": "./plugins/agentic-bundle-odoo-erp"
     },
     {
-      "name": "antigravity-bundle-azure-ai-cloud",
-      "version": "11.6.0",
-      "description": "Install the \"Azure AI & Cloud\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "azure-ai-cloud",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-azure-ai-cloud"
-    },
-    {
-      "name": "antigravity-bundle-expo-react-native",
-      "version": "11.6.0",
-      "description": "Install the \"Expo & React Native\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "expo-react-native",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-expo-react-native"
-    },
-    {
-      "name": "antigravity-bundle-apple-platform-design",
-      "version": "11.6.0",
-      "description": "Install the \"Apple Platform Design\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "apple-platform-design",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-apple-platform-design"
-    },
-    {
-      "name": "antigravity-bundle-makepad-builder",
-      "version": "11.6.0",
+      "name": "agentic-bundle-makepad-builder",
+      "version": "21.3.0",
       "description": "Install the \"Makepad Builder\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
@@ -687,58 +447,18 @@
         "makepad-builder",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-makepad-builder"
+      "source": "./plugins/agentic-bundle-makepad-builder"
     },
     {
-      "name": "antigravity-bundle-seo-specialist",
-      "version": "11.6.0",
-      "description": "Install the \"SEO Specialist\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "seo-specialist",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-seo-specialist"
-    },
-    {
-      "name": "antigravity-bundle-documents-presentations",
-      "version": "11.6.0",
-      "description": "Install the \"Documents & Presentations\" editorial skill bundle for Claude Code.",
-      "author": {
-        "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
-      },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "license": "MIT",
-      "keywords": [
-        "claude-code",
-        "skills",
-        "bundle",
-        "documents-presentations",
-        "marketplace"
-      ],
-      "source": "./plugins/antigravity-bundle-documents-presentations"
-    },
-    {
-      "name": "antigravity-bundle-oss-maintainer",
-      "version": "11.6.0",
+      "name": "agentic-bundle-oss-maintainer",
+      "version": "21.3.0",
       "description": "Install the \"OSS Maintainer\" editorial skill bundle for Claude Code.",
       "author": {
         "name": "sickn33 and contributors",
-        "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
       },
-      "homepage": "https://github.com/sickn33/antigravity-awesome-skills",
-      "repository": "https://github.com/sickn33/antigravity-awesome-skills",
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
       "license": "MIT",
       "keywords": [
         "claude-code",
@@ -747,7 +467,207 @@
         "oss-maintainer",
         "marketplace"
       ],
-      "source": "./plugins/antigravity-bundle-oss-maintainer"
+      "source": "./plugins/agentic-bundle-oss-maintainer"
+    },
+    {
+      "name": "agentic-bundle-skill-author",
+      "version": "21.3.0",
+      "description": "Install the \"Skill Author\" editorial skill bundle for Claude Code.",
+      "author": {
+        "name": "sickn33 and contributors",
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
+      },
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "skills",
+        "bundle",
+        "skill-author",
+        "marketplace"
+      ],
+      "source": "./plugins/agentic-bundle-skill-author"
+    },
+    {
+      "name": "agentic-bundle-aas-accessibility-inclusive-ux",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Accessibility & Inclusive UX\" editorial skill bundle for Claude Code.",
+      "author": {
+        "name": "sickn33 and contributors",
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
+      },
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "skills",
+        "bundle",
+        "aas-accessibility-inclusive-ux",
+        "marketplace"
+      ],
+      "source": "./plugins/agentic-bundle-aas-accessibility-inclusive-ux"
+    },
+    {
+      "name": "agentic-bundle-aas-api-platform-builder",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Backend & API Platform\" editorial skill bundle for Claude Code.",
+      "author": {
+        "name": "sickn33 and contributors",
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
+      },
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "skills",
+        "bundle",
+        "aas-api-platform-builder",
+        "marketplace"
+      ],
+      "source": "./plugins/agentic-bundle-aas-api-platform-builder"
+    },
+    {
+      "name": "agentic-bundle-aas-saas-launch-revenue",
+      "version": "21.3.0",
+      "description": "Install the \"AAS SaaS Launch & Revenue\" editorial skill bundle for Claude Code.",
+      "author": {
+        "name": "sickn33 and contributors",
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
+      },
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "skills",
+        "bundle",
+        "aas-saas-launch-revenue",
+        "marketplace"
+      ],
+      "source": "./plugins/agentic-bundle-aas-saas-launch-revenue"
+    },
+    {
+      "name": "agentic-bundle-aas-ai-product-evaluation-ops",
+      "version": "21.3.0",
+      "description": "Install the \"AAS AI Product & Evaluation Ops\" editorial skill bundle for Claude Code.",
+      "author": {
+        "name": "sickn33 and contributors",
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
+      },
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "skills",
+        "bundle",
+        "aas-ai-product-evaluation-ops",
+        "marketplace"
+      ],
+      "source": "./plugins/agentic-bundle-aas-ai-product-evaluation-ops"
+    },
+    {
+      "name": "agentic-bundle-aas-data-engineering-platform",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Data Engineering Platform\" editorial skill bundle for Claude Code.",
+      "author": {
+        "name": "sickn33 and contributors",
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
+      },
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "skills",
+        "bundle",
+        "aas-data-engineering-platform",
+        "marketplace"
+      ],
+      "source": "./plugins/agentic-bundle-aas-data-engineering-platform"
+    },
+    {
+      "name": "agentic-bundle-aas-privacy-compliance-engineering",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Privacy & Compliance Engineering\" editorial skill bundle for Claude Code.",
+      "author": {
+        "name": "sickn33 and contributors",
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
+      },
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "skills",
+        "bundle",
+        "aas-privacy-compliance-engineering",
+        "marketplace"
+      ],
+      "source": "./plugins/agentic-bundle-aas-privacy-compliance-engineering"
+    },
+    {
+      "name": "agentic-bundle-aas-localization-international-growth",
+      "version": "21.3.0",
+      "description": "Install the \"AAS Localization & International Growth\" editorial skill bundle for Claude Code.",
+      "author": {
+        "name": "sickn33 and contributors",
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
+      },
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "skills",
+        "bundle",
+        "aas-localization-international-growth",
+        "marketplace"
+      ],
+      "source": "./plugins/agentic-bundle-aas-localization-international-growth"
+    },
+    {
+      "name": "agentic-bundle-design-how",
+      "version": "21.3.0",
+      "description": "Install the \"Design.how\" editorial skill bundle for Claude Code.",
+      "author": {
+        "name": "sickn33 and contributors",
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
+      },
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "skills",
+        "bundle",
+        "design-how",
+        "marketplace"
+      ],
+      "source": "./plugins/agentic-bundle-design-how"
+    },
+    {
+      "name": "agentic-bundle-sybil-solutions",
+      "version": "21.3.0",
+      "description": "Install the \"Sybil Solutions\" editorial skill bundle for Claude Code.",
+      "author": {
+        "name": "sickn33 and contributors",
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
+      },
+      "homepage": "https://github.com/sickn33/agentic-awesome-skills",
+      "repository": "https://github.com/sickn33/agentic-awesome-skills",
+      "license": "MIT",
+      "keywords": [
+        "claude-code",
+        "skills",
+        "bundle",
+        "sybil-solutions",
+        "marketplace"
+      ],
+      "source": "./plugins/agentic-bundle-sybil-solutions"
     }
   ]
 }

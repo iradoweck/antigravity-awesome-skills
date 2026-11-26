@@ -7,6 +7,8 @@ import types
 import unittest
 from pathlib import Path
 
+from symlink_test_utils import symlink_or_skip
+
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 MODULE_PATH = REPO_ROOT / "skills" / "videodb" / "scripts" / "ws_listener.py"
@@ -44,10 +46,10 @@ class WsListenerSecurityTests(unittest.TestCase):
             state_home = Path(temp_dir)
             module = load_module("ws_listener_security_pid", state_home)
 
-            module.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+            module.OUTPUT_DIR.mkdir(parents=True, mode=0o700, exist_ok=True)
             outside = state_home / "outside.txt"
             outside.write_text("secret", encoding="utf-8")
-            module.PID_FILE.symlink_to(outside)
+            symlink_or_skip(self, outside, module.PID_FILE)
 
             with self.assertRaises(OSError):
                 module.write_pid()
@@ -70,10 +72,10 @@ class WsListenerSecurityTests(unittest.TestCase):
             state_home = Path(temp_dir)
             module = load_module("ws_listener_security_symlink", state_home)
 
-            module.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+            module.OUTPUT_DIR.mkdir(parents=True, mode=0o700, exist_ok=True)
             outside = state_home / "outside.jsonl"
             outside.write_text("secret\n", encoding="utf-8")
-            module.EVENTS_FILE.symlink_to(outside)
+            symlink_or_skip(self, outside, module.EVENTS_FILE)
 
             with self.assertRaises(OSError):
                 module.append_event({"channel": "demo"})

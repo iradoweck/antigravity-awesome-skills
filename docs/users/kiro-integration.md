@@ -1,8 +1,10 @@
 # Kiro CLI Integration Guide
 
+> **npm publishing paused.** For current skills, use the [GitHub installation and update guide](getting-started.md#install-and-update-without-npm). npm commands require a version already published to npm.
+
 ## Overview
 
-This guide explains how to use Antigravity Awesome Skills with **Kiro CLI**, AWS's agentic AI-powered coding assistant.
+This guide explains how to use Agentic Awesome Skills with **Kiro CLI**, AWS's agentic AI-powered coding assistant.
 
 ## What is Kiro?
 
@@ -18,7 +20,7 @@ Kiro is AWS's agentic AI IDE that combines:
 
 Kiro's agentic capabilities are enhanced by skills that provide:
 
-- **Domain expertise** across 1,465+ specialized areas
+- **Domain expertise** across 3,137+ specialized areas
 - **Best practices** from Anthropic, OpenAI, Google, Microsoft, and AWS
 - **Workflow automation** for common development tasks
 - **AWS-specific patterns** for serverless, infrastructure, and cloud architecture
@@ -29,7 +31,7 @@ Kiro's agentic capabilities are enhanced by skills that provide:
 
 ```bash
 # Install to Kiro's default skills directory
-npx antigravity-awesome-skills --kiro
+npx agentic-awesome-skills --kiro
 ```
 
 This installs skills to `~/.kiro/skills/`
@@ -38,7 +40,7 @@ This installs skills to `~/.kiro/skills/`
 
 ```bash
 # Clone directly to Kiro's skills directory
-git clone https://github.com/sickn33/antigravity-awesome-skills.git ~/.kiro/skills
+git clone https://github.com/sickn33/agentic-awesome-skills.git ~/.kiro/skills
 ```
 
 ### Verification
@@ -216,7 +218,7 @@ ls -la ~/.kiro/skills/
 
 # Reinstall if needed
 rm -rf ~/.kiro/skills
-npx antigravity-awesome-skills --kiro
+npx agentic-awesome-skills --kiro
 ```
 
 ### Skill Not Found
@@ -299,6 +301,6 @@ Found a Kiro-specific use case or workflow? Contribute to this guide:
 
 ## Support
 
-- **Issues**: [GitHub Issues](https://github.com/sickn33/antigravity-awesome-skills/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/sickn33/antigravity-awesome-skills/discussions)
+- **Issues**: [GitHub Issues](https://github.com/sickn33/agentic-awesome-skills/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/sickn33/agentic-awesome-skills/discussions)
 - **Community**: [Community Guidelines](../contributors/community-guidelines.md)

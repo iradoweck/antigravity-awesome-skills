@@ -9,6 +9,7 @@ if [[ ! -d "$target" ]]; then
 fi
 
 cd "$target"
+repo_root="$(pwd -P)"
 
 status=0
 
@@ -21,6 +22,25 @@ warn() {
   status=1
 }
 
+has_symlink_component() {
+  local candidate="$1"
+  local current="."
+  local part
+  local -a parts
+
+  candidate="${candidate#./}"
+  IFS='/' read -r -a parts <<< "$candidate"
+  for part in "${parts[@]}"; do
+    [[ -z "$part" || "$part" == "." ]] && continue
+    current="$current/$part"
+    if [[ -L "$current" ]]; then
+      return 0
+    fi
+  done
+
+  return 1
+}
+
 if command -v rg >/dev/null 2>&1; then
   if rg --hidden --glob '!.git/**' --glob '!.github/workflows/**' --glob '!node_modules/**' --glob '!dist/**' --glob '!build/**' \
     --regexp 'ghp_[A-Za-z0-9_]{20,}' \
@@ -29,7 +49,12 @@ if command -v rg >/dev/null 2>&1; then
     --quiet .; then
     warn 'possible hardcoded secret pattern found'
   else
-    pass 'no common secret patterns found'
+    scan_exit=$?
+    if [[ "$scan_exit" -eq 1 ]]; then
+      pass 'no common secret patterns found'
+    else
+      warn 'secret-pattern scan failed; result unavailable'
+    fi
   fi
 else
   warn 'ripgrep not installed; skipped secret-pattern scan'
@@ -67,7 +92,29 @@ if command -v rg >/dev/null 2>&1 && [[ -f README.md ]]; then
     [[ "$link" =~ ^mailto: ]] && continue
     link="${link%%#*}"
     [[ -z "$link" ]] && continue
+    if [[ "$link" = /* || "/$link/" == *"/../"* ]]; then
+      broken_links=1
+      printf 'WARN README local link escapes repository: %s\n' "$link"
+      continue
+    fi
+    if has_symlink_component "$link"; then
+      broken_links=1
+      printf 'WARN README local link escapes repository: %s\n' "$link"
+      continue
+    fi
     if [[ ! -e "$link" ]]; then
+      parent_dir="$(dirname -- "$link")"
+      if [[ -d "$parent_dir" ]]; then
+        resolved_parent="$(cd "$parent_dir" && pwd -P)"
+        case "$resolved_parent/" in
+          "$repo_root"/* | "$repo_root/" ) ;;
+          * )
+            broken_links=1
+            printf 'WARN README local link escapes repository: %s\n' "$link"
+            continue
+            ;;
+        esac
+      fi
       broken_links=1
       printf 'WARN broken README local link: %s\n' "$link"
     fi

@@ -1,60 +1,145 @@
+import './Brand.css';
 import { Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Link, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Link, Route, Routes, Navigate, useLocation } from 'react-router';
+import { redactAnalyticsUrl } from './utils/analyticsPrivacy';
+import { Analytics } from '@vercel/analytics/react';
 import { Icon } from './components/ui/Icon';
 
+const Contribute = lazy(() => import('./pages/Contribute'));
+const Changelog = lazy(() => import('./pages/Changelog'));
+const CoreOverview = lazy(() => import('./pages/CoreOverview').then(module => ({ default: module.CoreOverview })));
+const Sponsors = lazy(() => import('./pages/Sponsors'));
+const InformationPage = lazy(() => import('./pages/InformationPage'));
+const Landing = lazy(() => import('./pages/Landing'));
+const SkillDirectory = lazy(() => import('./pages/SkillDirectory'));
 const Home = lazy(() => import('./pages/Home'));
+const SharedSelection = lazy(() => import('./pages/SharedSelection'));
 const SkillDetail = lazy(() => import('./pages/SkillDetail'));
+const Workbench = lazy(() => import('./pages/Workbench'));
+const Plugins = lazy(() => import('./pages/Plugins'));
+const Docs = lazy(() => import('./pages/Docs'));
+const TopicLanding = lazy(() => import('./pages/TopicLanding'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const CatalogRouteProvider = lazy(() => import('./context/CatalogRouteProvider'));
+
+function CoreRoute(): React.ReactElement {
+  const { hash } = useLocation();
+  const legacySections: Record<string, string> = {
+    '#section-0': '/aas-core/#recorded-example', '#section-1': '/docs/aas-core/#validate-and-preview-the-plan',
+    '#section-2': '/docs/aas-core/#configure-the-local-mcp', '#section-3': '/aas-core/#connect',
+    '#section-4': '/docs/aas-core/#use-the-reviewed-selection', '#section-5': '/trust/',
+  };
+  return legacySections[hash] ? <Navigate replace to={legacySections[hash]} /> : <CoreOverview />;
+}
+
+function PrimaryNavigation(): React.ReactElement {
+  const { pathname } = useLocation();
+  const entries = [
+    { label: 'Catalog', href: '/core/', active: /^\/(core|directory|skill|topics)(\/|$)/.test(pathname) },
+    { label: 'Core', href: '/aas-core/', active: pathname.startsWith('/aas-core') },
+    { label: 'Packs', href: '/plugins/', active: pathname.startsWith('/plugins') },
+    { label: 'Docs', href: '/docs/', active: /^\/(docs|workbench)(\/|$)/.test(pathname) },
+    { label: 'Contribute', href: '/contribute/', active: /^\/(contribute|sponsors)(\/|$)/.test(pathname) },
+    { label: 'Changelog', href: '/changelog/', active: pathname.startsWith('/changelog') },
+  ];
+  return <nav className="app-nav" aria-label="Primary navigation">{entries.map((entry) => <Link key={entry.href} to={entry.href} aria-current={entry.active ? 'page' : undefined} className={`app-nav__link ${entry.active ? 'is-active' : ''}`}>{entry.label}</Link>)}</nav>;
+}
 
 function App(): React.ReactElement {
-  const logoSrc = `${import.meta.env.BASE_URL}Antigravity-Skills-logo.png`;
+  const logoSrc = `${import.meta.env.BASE_URL}aas-wordmark.png`;
 
   return (
     <Router basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
       <div className="app-shell min-h-screen bg-[var(--surface-canvas)] text-[var(--text-primary)]">
-        <header className="sticky top-0 z-50 border-b border-[var(--stroke-subtle)] bg-[var(--surface-card)]">
-          <div className="mx-auto flex h-16 w-full max-w-screen-2xl items-center justify-between px-4 lg:px-6">
-            <Link to="/" className="group inline-flex items-center gap-3 rounded-[var(--radius-sm)] px-1 py-1">
+        <header className="app-header">
+          <div className="app-header__inner">
+            <Link to="/" className="brand-link" aria-label="Agentic Awesome Skills home">
               <img
                 src={logoSrc}
-                alt="Antigravity Skills logo"
-                className="h-9 w-auto object-contain transition-transform duration-[var(--motion-fast)] ease-[var(--motion-ease)] group-hover:scale-[1.015]"
+                alt="AAS"
+                className="brand-link__logo"
               />
-              <span className="hidden text-sm font-semibold tracking-[0.01em] text-[var(--text-primary)] sm:inline-block">
-                Antigravity Skills
+              <span className="brand-link__name">
+                Agentic Awesome Skills
               </span>
             </Link>
 
-            <nav className="flex items-center">
+            <PrimaryNavigation />
+
+            <div className="app-header__actions">
               <a
-                href="https://github.com/sickn33/antigravity-awesome-skills"
+                href="https://github.com/sickn33/agentic-awesome-skills"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--stroke-subtle)] bg-[var(--surface-elevated)] px-3 py-2 text-sm font-medium text-[var(--text-secondary)] shadow-[var(--shadow-soft)] transition-all duration-[var(--motion-fast)] ease-[var(--motion-ease)] hover:border-[var(--accent-border)] hover:text-[var(--text-primary)] hover:shadow-[var(--shadow-medium)]"
+                className="github-link"
               >
-                <Icon name="github" size={18} weight="duotone" className="opacity-85" />
-                GitHub Repository
+                <Icon name="github" size={19} weight="fill" />
+                <span>View on GitHub</span>
               </a>
-            </nav>
+
+              <details className="mobile-nav">
+                <summary aria-label="Open navigation">Menu</summary>
+                <nav aria-label="Mobile navigation">
+                  <Link to="/">Overview</Link><Link to="/core/">Catalog</Link><Link to="/directory/">All skills A–Z</Link><Link to="/aas-core/">Core</Link><Link to="/plugins/">Packs</Link>
+                  <Link to="/docs/">Docs</Link>
+                  <Link to="/sponsors/">Sponsors</Link><Link to="/contribute/">Contribute</Link><Link to="/changelog/">Changelog</Link>
+                  <a href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noreferrer">View on GitHub</a>
+                </nav>
+              </details>
+            </div>
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-screen-2xl px-4 py-6 md:py-8 lg:px-6">
-          <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--stroke-subtle)] bg-[var(--surface-card)] shadow-[var(--shadow-soft)]">
-            <Suspense
-              fallback={
-                <div className="flex min-h-[40vh] items-center justify-center text-sm text-[var(--text-muted)]">
-                  Loading...
-                </div>
-              }
-            >
-              <Routes>
-                <Route path="/" element={<Home />} />
+        <main className="app-main">
+          <Suspense
+            fallback={
+              <div className="flex min-h-[40vh] items-center justify-center text-sm text-[var(--text-muted)]">
+                Loading...
+              </div>
+            }
+          >
+            <Routes>
+              <Route path="/" element={<Landing />} />
+              <Route element={<CatalogRouteProvider />}>
+                <Route path="/core" element={<Home />} />
+                <Route path="/directory" element={<SkillDirectory />} />
+                <Route path="/share" element={<SharedSelection />} />
+                <Route path="/topics/:slug" element={<TopicLanding />} />
                 <Route path="/skill/:id" element={<SkillDetail />} />
-              </Routes>
-            </Suspense>
-          </div>
+              </Route>
+              <Route path="/aas-core" element={<CoreRoute />} />
+              <Route path="/teams" element={<InformationPage />} />
+              <Route path="/contribute" element={<Contribute />} />
+              <Route path="/changelog" element={<Changelog />} />
+              <Route path="/sponsors" element={<Sponsors />} />
+              <Route path="/trust" element={<InformationPage />} />
+              <Route path="/plugins" element={<Plugins />} />
+              <Route path="/plugins/aas-core" element={<InformationPage />} />
+              <Route path="/plugins/aas-core/privacy" element={<InformationPage />} />
+              <Route path="/plugins/aas-core/terms" element={<InformationPage />} />
+              <Route path="/plugins/aas-core/support" element={<InformationPage />} />
+              <Route path="/docs" element={<Docs />} />
+              <Route path="/docs/:slug" element={<Docs />} />
+              <Route path="/workbench" element={<Workbench />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
         </main>
+
+        <footer className="app-footer">
+          <p>Independent, community-curated project. Review skills before use.</p>
+          <nav aria-label="Footer navigation">
+            <Link to="/core/">Skill catalog</Link><Link to="/directory/">All skills A–Z</Link>
+            <Link to="/sponsors/">Sponsors</Link><Link to="/contribute/">Contribute</Link><Link to="/changelog/">Changelog</Link>
+            <Link to="/trust/">Trust & transparency</Link>
+            <a href="https://github.com/sickn33/agentic-awesome-skills/blob/main/PRIVACY.md">Privacy</a>
+            <a href="https://github.com/sickn33/agentic-awesome-skills/blob/main/TERMS.md">Terms</a>
+            <a href="https://github.com/sickn33/agentic-awesome-skills/blob/main/SECURITY.md">Security</a>
+            <a href="https://github.com/sickn33/agentic-awesome-skills#contributing" target="_blank" rel="noreferrer">Project & contributions</a>
+          </nav>
+        </footer>
       </div>
+      <Analytics beforeSend={(event) => ({ ...event, url: redactAnalyticsUrl(event.url) })} />
     </Router>
   );
 }

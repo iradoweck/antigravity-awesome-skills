@@ -20,7 +20,6 @@ Production patterns for Linkerd service mesh - the lightweight, security-first s
 - Clarify goals, constraints, and required inputs.
 - Apply relevant best practices and validate outcomes.
 - Provide actionable steps and verification.
-- If detailed examples are required, open `resources/implementation-playbook.md`.
 
 ## Use this skill when
 
@@ -39,7 +38,7 @@ Production patterns for Linkerd service mesh - the lightweight, security-first s
 ┌─────────────────────────────────────────────┐
 │                Control Plane                 │
 │  ┌─────────┐ ┌──────────┐ ┌──────────────┐ │
-│  │ destiny │ │ identity │ │ proxy-inject │ │
+│  │ destination │ │ identity │ │ proxy-inject │ │
 │  └─────────┘ └──────────┘ └──────────────┘ │
 └─────────────────────────────────────────────┘
                       │
@@ -64,6 +63,10 @@ Production patterns for Linkerd service mesh - the lightweight, security-first s
 | **Server** | Define server-side policies |
 | **ServerAuthorization** | Access control policies |
 
+## Version and deployment boundaries
+
+Examples mix version-specific APIs and partial manifests. Check the installed Linkerd/Kubernetes CRDs and supported Gateway API/SMI versions before rendering or applying; the Deployment fragment omits required selectors/containers. mTLS protects eligible meshed traffic, not all traffic automatically; verify injection, identities and explicit authorization. The broad unauthenticated CIDR example requires an intentional approved exception. Pin/review installer and image versions, preview rendered changes against the exact context/namespace, and preserve rollout/rollback access. Tap/log output may disclose sensitive traffic.
+
 ## Templates
 
 ### Template 1: Mesh Installation
@@ -73,9 +76,11 @@ Production patterns for Linkerd service mesh - the lightweight, security-first s
 brew install linkerd
 
 # Alternative: download the official installer, inspect it, then execute it
-curl --proto '=https' --tlsv1.2 -sSfL https://run.linkerd.io/install -o /tmp/linkerd-install.sh
-sed -n '1,160p' /tmp/linkerd-install.sh
-sh /tmp/linkerd-install.sh
+tmpdir="$(mktemp -d)"
+trap 'rm -rf "$tmpdir"' EXIT
+curl --proto '=https' --tlsv1.2 -sSfL https://run.linkerd.io/install -o "$tmpdir/linkerd-install.sh"
+cat "$tmpdir/linkerd-install.sh"  # review the full installer before executing
+sh "$tmpdir/linkerd-install.sh"
 
 # Validate cluster
 linkerd check --pre
@@ -232,14 +237,14 @@ spec:
   parentRefs:
     - name: my-service
       kind: Service
-      group: core
+      group: ""
       port: 8080
   rules:
     - matches:
         - path:
             type: PathPrefix
             value: /api/v2
-        - headers:
+          headers:
             - name: x-api-version
               value: v2
       backendRefs:

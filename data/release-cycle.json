@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "repository": "sickn33/agentic-awesome-skills",
+  "version": "21.3.0",
+  "main": "e2e168853acaad1dcc984f5ed8566612d3dda02a",
+  "prs": [
+    2470,
+    2472,
+    2473,
+    2474,
+    2475,
+    2476,
+    2477,
+    2478,
+    2479,
+    2480,
+    2481
+  ],
+  "pulls": [
+    {
+      "number": 2470,
+      "head": "10bb3b56ab3f1f89671a3e69b88c61dd267315ad",
+      "merge": "b9d0a8c48dbb7ec7434fa1ebf3f0de329240690e",
+      "closedAt": "2026-11-24T09:43:09Z"
+    },
+    {
+      "number": 2472,
+      "head": "0b31d3265e6b00334d63e2829083a47736c6606c",
+      "merge": null,
+      "closedAt": "2026-11-24T09:44:26Z"
+    },
+    {
+      "number": 2473,
+      "head": "058498c7ea94327e2b34f577b8fab5268e7be71d",
+      "merge": "0b3d56535ceddecec422d933e7594bd729312d4c",
+      "closedAt": "2026-11-24T09:36:59Z"
+    },
+    {
+      "number": 2474,
+      "head": "6c726a127b037d86e25da05686f0f87865724ed2",
+      "merge": null,
+      "closedAt": "2026-11-24T09:44:31Z"
+    },
+    {
+      "number": 2475,
+      "head": "c030336f12ba2b731af8c847f85e896f77725cc5",
+      "merge": "141597958d8427ad8823569260373b58cec3bc4a",
+      "closedAt": "2026-11-24T09:39:47Z"
+    },
+    {
+      "number": 2476,
+      "head": "a5e8264867385cb8441dc6694a50a455e66b1594",
+      "merge": null,
+      "closedAt": "2026-11-24T09:33:43Z"
+    },
+    {
+      "number": 2477,
+      "head": "e87e74d0c3e9359edc6515ea5ed763a6b828c241",
+      "merge": null,
+      "closedAt": "2026-11-24T09:33:47Z"
+    },
+    {
+      "number": 2478,
+      "head": "4983b3a0c166b7e105c0b0f8dbe5957a438edbde",
+      "merge": null,
+      "closedAt": "2026-11-24T09:33:51Z"
+    },
+    {
+      "number": 2479,
+      "head": "bef869d527748d0aef83ec49e76c6a0f1e296339",
+      "merge": null,
+      "closedAt": "2026-11-24T09:33:55Z"
+    },
+    {
+      "number": 2480,
+      "head": "2bacfcb049a0ff03e2ab8f39f1bcb90a591c9eef",
+      "merge": null,
+      "closedAt": "2026-11-24T09:44:36Z"
+    },
+    {
+      "number": 2481,
+      "head": "025f0e6880ce774893cdd11aa18778855b80529d",
+      "merge": "bd221385092511eaef92182de9783cf1347f66ac",
+      "closedAt": "2026-11-24T09:34:21Z"
+    }
+  ],
+  "completedAt": "2026-11-24T09:49:54.345Z"
+}

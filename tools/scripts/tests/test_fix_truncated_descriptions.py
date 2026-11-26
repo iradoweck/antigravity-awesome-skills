@@ -10,6 +10,8 @@ TOOLS_SCRIPTS_DIR = REPO_ROOT / "tools" / "scripts"
 if str(TOOLS_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_SCRIPTS_DIR))
 
+from symlink_test_utils import symlink_or_skip
+
 
 def load_module(relative_path: str, module_name: str):
     module_path = REPO_ROOT / relative_path
@@ -28,6 +30,23 @@ fix_truncated_descriptions = load_module(
 
 
 class FixTruncatedDescriptionsTests(unittest.TestCase):
+    def test_pick_candidate_preserves_complete_description_sentences(self):
+        description = (
+            "Design resilient APIs with `v2` and `with-*` integrations. "
+            "Trigger phrases include API design, versioning, or..."
+        )
+        body = "Use this skill when you need designs resilient APIs for production services."
+
+        candidate = fix_truncated_descriptions.pick_candidate(description, body)
+
+        self.assertEqual(
+            candidate,
+            "Design resilient APIs with `v2` and `with-*` integrations.",
+        )
+
+        prepared = fix_truncated_descriptions.prepare_description(description, candidate)
+        self.assertEqual(prepared, candidate)
+
     def test_pick_candidate_prefers_matching_paragraph(self):
         description = "Master API design principles for resilient services..."
         body = """
@@ -127,7 +146,7 @@ This paragraph should never be written back through a symlink.
 """
             target.write_text(original, encoding="utf-8")
             skill_path = skill_dir / "SKILL.md"
-            skill_path.symlink_to(target)
+            symlink_or_skip(self, target, skill_path)
 
             changed, new_description = fix_truncated_descriptions.update_skill_file(skill_path)
 

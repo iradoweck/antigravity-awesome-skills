@@ -1,12 +1,14 @@
 # Best Cursor Skills on GitHub
 
-If you are searching for the **best Cursor skills on GitHub**, the best option depends on whether you want a broad installable library, a curated discovery list, or a smaller community collection.
+If you are searching for the **best Cursor skills on GitHub**, compare reusable instructions for a task you actually need: implementing a component, debugging a failure or adding tests. Check each skill's requirements, examples, license and bundled files before installing it.
 
-## Best overall installable library
+This comparison is maintained by Agentic Awesome Skills. Browse the [official AAS catalog](https://aaskills.tech/core/) and follow [Cursor setup](cursor-skills.md) for installation and example prompts. Cursor currently uses AAS direct distribution; the native AAS Core setup guides cover Codex and Claude Code.
 
-### 1. [sickn33/antigravity-awesome-skills](https://github.com/sickn33/antigravity-awesome-skills)
+## Broadest AAS direct distribution for Cursor
 
-Best for developers who want one repository they can install into Cursor and keep using across frontend, backend, testing, infra, product, and growth work.
+### 1. [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills)
+
+An open-source library of reusable task instructions, previously named **Antigravity Awesome Skills**. Choose skills for your Cursor task, inspect their files, and use the dedicated `--cursor` install target. For example, the [Cursor guide](cursor-skills.md#best-starter-skills-for-cursor) links frontend and testing skills with example prompts.
 
 Choose this if you want:
 
@@ -52,11 +54,11 @@ Choose this if you want:
 
 ## How to choose quickly
 
-- Choose **Antigravity Awesome Skills** if you want the strongest install-and-use path for real day-to-day Cursor work.
+- Choose **Agentic Awesome Skills** if you want its broad supporting catalog and direct Cursor distribution today, with a clear boundary that this is not yet the native AAS Core path.
 - Choose **VoltAgent Awesome Agent Skills** if you want curation first and installation later.
 - Choose **Ai-Agent-Skills** if you want a smaller installable library.
 - Choose **cursor-skills** if you want the most Cursor-specific starting point.
 
 ## Recommended next step
 
-If your goal is to start working in Cursor today, install [Antigravity Awesome Skills](https://github.com/sickn33/antigravity-awesome-skills) and continue with [`cursor-skills.md`](cursor-skills.md).
+If your goal is to start working in Cursor today, use the direct distribution guidance in [`cursor-skills.md`](cursor-skills.md). For the primary product model and current Codex/Claude path, read the [AAS Core guide](aas-core.md).

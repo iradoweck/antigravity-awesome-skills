@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, Mock } from 'vitest';
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { createMemoryRouter, RouterProvider } from 'react-router';
 import { SkillDetail } from '../SkillDetail';
 import { renderWithRouter } from '../../utils/testUtils';
 import { createMockSkill } from '../../factories/skill';
@@ -33,6 +34,66 @@ describe('SkillDetail', () => {
     vi.clearAllMocks();
     localStorage.clear();
     window.history.pushState({}, '', '/');
+  });
+
+  it('excludes a confirmed missing skill and restores indexing after navigation to a real skill', async () => {
+    const skill = createMockSkill({ id: 'test-skill' });
+    (useSkills as Mock).mockReturnValue({ skills: [skill], stars: {}, loading: false, error: null });
+    global.fetch = vi.fn().mockResolvedValue({ ok: true, text: async () => '# Instructions' });
+    const router = createMemoryRouter([{ path: '/skill/:id', element: <SkillDetail /> }], {
+      initialEntries: ['/skill/not-real'],
+    });
+    render(<RouterProvider router={router} />);
+    expect(screen.getByText('Skill not found in registry.')).toBeInTheDocument();
+    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+    expect(document.querySelector('script[data-seo-jsonld="true"]')).toBeNull();
+    await act(() => router.navigate('/skill/test-skill'));
+    await screen.findByTestId('markdown-content');
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toMatch(/^index, follow/);
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toContain('/skill/test-skill/');
+  });
+
+  it('does not exclude a valid URL on a temporary catalog failure and offers a retry', () => {
+    const refreshSkills = vi.fn();
+    (useSkills as Mock).mockReturnValue({ skills: [], stars: {}, loading: false, error: 'Network unavailable', refreshSkills });
+    renderWithRouter(<SkillDetail />, { route: '/skill/test-skill', path: '/skill/:id', useProvider: false });
+    expect(screen.queryByText('Skill not found in registry.')).not.toBeInTheDocument();
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toMatch(/^index, follow/);
+    fireEvent.click(screen.getByRole('button', { name: 'Retry loading catalog' }));
+    expect(refreshSkills).toHaveBeenCalledOnce();
+  });
+
+  it('shows instructions before related topics and copies the original file without prompt context', async () => {
+    const skill = createMockSkill({ id: 'test-skill', category: 'frontend' });
+    const original = '---\nname: test-skill\n---\n# Instructions\nRead this first.';
+    (useSkills as Mock).mockReturnValue({ skills: [skill], stars: {}, loading: false });
+    global.fetch = vi.fn().mockResolvedValue({ ok: true, text: async () => original });
+    navigator.clipboard.writeText = vi.fn().mockResolvedValue(undefined);
+    renderWithRouter(<SkillDetail />, { route: '/skill/test-skill', path: '/skill/:id', useProvider: false });
+    const content = await screen.findByTestId('markdown-content');
+    const related = screen.getByText(/Related topic guides/i);
+    expect(content.compareDocumentPosition(related) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.change(screen.getByLabelText(/Interactive Prompt Builder/i), { target: { value: 'Private task context' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Copy SKILL.md' }));
+    await waitFor(() => expect(navigator.clipboard.writeText).toHaveBeenLastCalledWith(original));
+  });
+
+  it('returns to the catalog query and filters after opening a skill card', async () => {
+    const skill = createMockSkill({ id: 'test-skill' });
+    (useSkills as Mock).mockReturnValue({ skills: [skill], stars: {}, loading: false });
+    global.fetch = vi.fn().mockResolvedValue({ ok: true, text: async () => '# Instructions' });
+    const { SkillCard } = await import('../../components/SkillCard');
+    const query = '?q=react&category=frontend&match=all&required=hooks&sort=name';
+    const router = createMemoryRouter([
+      { path: '/core', element: <SkillCard skill={skill} starCount={0} /> },
+      { path: '/skill/:id', element: <SkillDetail /> },
+    ], { initialEntries: ['/core' + query] });
+    render(<RouterProvider router={router} />);
+    fireEvent.click(screen.getByRole('link', { name: /Read skill/ }));
+    await screen.findByTestId('markdown-content');
+    expect(screen.getByRole('link', { name: 'Back to Catalog' })).toHaveAttribute('href', '/core' + query);
+    fireEvent.click(screen.getByRole('link', { name: 'Back to Catalog' }));
+    await waitFor(() => expect(router.state.location.search).toBe(query));
   });
 
   describe('Loading state', () => {
@@ -104,11 +165,16 @@ describe('SkillDetail', () => {
       await waitFor(() => {
         expect(screen.getByText('@react-patterns')).toBeInTheDocument();
         expect(screen.getByText('React design patterns and best practices')).toBeInTheDocument();
+        expect(screen.getByText(/Related topic guides/i)).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: /Antigravity plugins/i })).toHaveAttribute(
+          'href',
+          '/topics/antigravity-plugins/',
+        );
         expect(screen.getByTestId('markdown-content')).toHaveTextContent('This is the skill content.');
         expect(document.title).toContain('react-patterns');
         expect(document.querySelector('meta[name="twitter:title"]')).toHaveAttribute(
           'content',
-          '@react-patterns | Antigravity Awesome Skills',
+          '@react-patterns | Agentic Awesome Skills',
         );
         expect(global.fetch).toHaveBeenCalled();
       }, { timeout: 3000 });
@@ -227,9 +293,29 @@ describe('SkillDetail', () => {
       await waitFor(() => {
         expect(screen.getByText(/Error Loading Skill/i)).toBeInTheDocument();
         expect(screen.getByText(/Skill not found in registry/i)).toBeInTheDocument();
-        expect(document.title).toContain('nonexistent');
+        expect(document.title).toContain('Skill not found');
       });
     });
+  });
+
+  it('ignores an older markdown request after navigating to another skill', async () => {
+    const first = createMockSkill({ id: 'delayed-first', name: 'delayed-first', path: 'delayed-first' });
+    const second = createMockSkill({ id: 'current-second', name: 'current-second', path: 'current-second' });
+    (useSkills as Mock).mockReturnValue({ skills: [first, second], stars: {}, loading: false });
+    let finishFirst!: (response: unknown) => void;
+    global.fetch = vi.fn().mockImplementation((url: string) => url.includes('delayed-first')
+      ? new Promise((resolve) => { finishFirst = resolve; })
+      : Promise.resolve({ ok: true, text: async () => '# Current second content' }));
+    const router = createMemoryRouter([{ path: '/skill/:id', element: <SkillDetail /> }],
+      { initialEntries: ['/skill/delayed-first'] });
+    render(<RouterProvider router={router} />);
+    await waitFor(() => expect(finishFirst).toBeDefined());
+    await act(() => router.navigate('/skill/current-second'));
+    await waitFor(() => expect(screen.getByTestId('markdown-content')).toHaveTextContent('Current second content'));
+    await act(async () => { finishFirst({ ok: true, text: async () => '# Stale first content' }); });
+    expect(screen.getByTestId('markdown-content')).toHaveTextContent('Current second content');
+    fireEvent.click(screen.getByRole('button', { name: /Copy SKILL.md/i }));
+    expect(navigator.clipboard.writeText).toHaveBeenLastCalledWith('# Current second content');
   });
 
   describe('Copy functionality', () => {
@@ -263,7 +349,20 @@ describe('SkillDetail', () => {
       expect(navigator.clipboard.writeText).toHaveBeenCalledWith('Use @click-test');
     });
 
-    it('should copy install command when copy command CTA is clicked', async () => {
+    it.each(['Copy @Skill', 'Copy SKILL.md'])('reports a failed %s without claiming success', async (button) => {
+      const skill = createMockSkill({ id: 'clipboard-failure', name: 'clipboard-failure' });
+      (useSkills as Mock).mockReturnValue({ skills: [skill], stars: {}, loading: false });
+      global.fetch = vi.fn().mockResolvedValue({ ok: true, text: async () => '# Copyable content' });
+      renderWithRouter(<SkillDetail />, { route: '/skill/clipboard-failure', path: '/skill/:id', useProvider: false });
+      const copy = await screen.findByRole('button', { name: button });
+      vi.mocked(navigator.clipboard.writeText).mockRejectedValueOnce(new Error('clipboard permission denied'));
+      fireEvent.click(copy);
+      expect(await screen.findByRole('alert')).toHaveTextContent('Clipboard unavailable');
+      expect(copy).toHaveTextContent(button);
+      expect(copy).not.toHaveTextContent('Copied');
+    });
+
+    it('should link to Core artifact review without promising composition', async () => {
       const mockSkill = createMockSkill({ id: 'click-install', name: 'click-install' });
 
       (useSkills as Mock).mockReturnValue({
@@ -284,20 +383,13 @@ describe('SkillDetail', () => {
       });
 
       await waitFor(() => {
-        expect(screen.getByRole('button', { name: /Copy command/i })).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: /Review Core artifacts/i })).toBeInTheDocument();
       });
 
-      vi.useFakeTimers();
-      try {
-        await act(async () => {
-          fireEvent.click(screen.getByRole('button', { name: /Copy command/i }));
-          await vi.runAllTimersAsync();
-        });
-      } finally {
-        vi.useRealTimers();
-      }
-
-      expect(navigator.clipboard.writeText).toHaveBeenCalledWith('npx antigravity-awesome-skills');
+      expect(screen.getByRole('link', { name: /Review Core artifacts/i })).toHaveAttribute(
+        'href',
+        '/workbench/',
+      );
     });
   });
 
@@ -327,6 +419,85 @@ describe('SkillDetail', () => {
         expect(starBtn).toBeInTheDocument();
         expect(starBtn).toHaveAttribute('data-community-count', '10');
       });
+    });
+  });
+
+  describe('Similar skills recommendations', () => {
+    it('suggests skills that share a category or tags, excluding the current skill', async () => {
+      const current = createMockSkill({
+        id: 'react-patterns',
+        name: 'react-patterns',
+        category: 'frontend',
+        tags: ['react', 'ui'],
+      });
+      const similar = createMockSkill({
+        id: 'react-hooks',
+        name: 'react-hooks',
+        category: 'frontend',
+        tags: ['react'],
+      });
+      const unrelated = createMockSkill({
+        id: 'terraform',
+        name: 'terraform',
+        category: 'infra',
+        tags: ['iac'],
+      });
+
+      (useSkills as Mock).mockReturnValue({
+        skills: [current, similar, unrelated],
+        stars: {},
+        loading: false,
+      });
+
+      global.fetch = vi.fn().mockResolvedValue({
+        ok: true,
+        text: async () => '# content',
+      });
+
+      renderWithRouter(<SkillDetail />, {
+        route: '/skill/react-patterns',
+        path: '/skill/:id',
+        useProvider: false,
+      });
+
+      await waitFor(() => {
+        expect(screen.getByText(/Similar skills to consider/i)).toBeInTheDocument();
+      });
+
+      expect(screen.getByText('@react-hooks')).toBeInTheDocument();
+      expect(screen.queryByText('@terraform')).not.toBeInTheDocument();
+    });
+
+    it('does not render recommendations when no other skill shares category or tags', async () => {
+      const current = createMockSkill({
+        id: 'solo-skill',
+        name: 'solo-skill',
+        category: 'frontend',
+        tags: ['react'],
+      });
+
+      (useSkills as Mock).mockReturnValue({
+        skills: [current],
+        stars: {},
+        loading: false,
+      });
+
+      global.fetch = vi.fn().mockResolvedValue({
+        ok: true,
+        text: async () => '# Solo content',
+      });
+
+      renderWithRouter(<SkillDetail />, {
+        route: '/skill/solo-skill',
+        path: '/skill/:id',
+        useProvider: false,
+      });
+
+      await waitFor(() => {
+        expect(screen.getByText('@solo-skill')).toBeInTheDocument();
+      });
+
+      expect(screen.queryByText(/Similar skills to consider/i)).not.toBeInTheDocument();
     });
   });
 });
