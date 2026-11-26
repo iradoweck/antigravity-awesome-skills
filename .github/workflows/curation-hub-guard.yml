@@ -1,0 +1,40 @@
+name: Curation Hub Guard
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+      - "release/*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  architecture-guard:
+    name: Architecture & Downstream Isolation Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify required governance docs exist
+        run: |
+          for doc in REPOSITORY_ARCHITECTURE.md SYNC_POLICY.md DISTRIBUTION_POLICY.md CONTRIBUTING.md CHANGELOG.md; do
+            if [ ! -f "$doc" ]; then
+              echo "::error::Missing required governance document: $doc"
+              exit 1
+            fi
+          done
+          echo "All governance documents present."
+
+      - name: Verify no direct X-to-Z sync automation exists
+        run: |
+          if grep -rn "sickn33/agentic-awesome-skills" .github/workflows/ | grep -i "agent-skill-collective"; then
+            echo "::error::Direct X -> Z sync detected in workflows!"
+            exit 1
+          fi
+          echo "Isolation check passed: no direct X -> Z sync."
